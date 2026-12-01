@@ -179,6 +179,26 @@
     });
   }
 
+  const lightbox = document.querySelector('.team-lightbox');
+  if (lightbox && typeof lightbox.showModal === 'function') {
+    const photo = lightbox.querySelector('img');
+    const caption = lightbox.querySelector('p');
+    document.querySelectorAll('[data-team-photo]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        photo.src = link.href;
+        photo.alt = link.querySelector('img').alt;
+        caption.textContent = link.closest('figure').querySelector('figcaption strong').textContent;
+        lightbox.showModal();
+      });
+    });
+    lightbox.addEventListener('click', (event) => {
+      const bounds = lightbox.getBoundingClientRect();
+      if (event.target === lightbox && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) lightbox.close();
+    });
+  }
+
   let scrollFrame = 0;
   function updateScroll() {
     const available = root.scrollHeight - innerHeight;

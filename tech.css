@@ -43,8 +43,8 @@
 .profile-panel a { color: #b5d7ff; }
 .profile-panel a:hover { color: #fff; }
 .profile-panel a:focus-visible { outline-color: #82dcff; }
-.profile-intro { display: grid; grid-template-columns: clamp(200px, 20vw, 240px) minmax(0, 1fr); gap: 28px; align-items: center; }
-.profile-portrait img { display: block; width: 100%; max-width: 240px; height: auto; border: 1px solid #85b9ed7a; border-radius: 7px; box-shadow: 0 0 24px #62aff52e; }
+.profile-intro { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: center; }
+.profile-portrait img { display: block; width: 100%; max-width: 180px; height: auto; border: 1px solid #85b9ed7a; border-radius: 7px; box-shadow: 0 0 24px #62aff52e; }
 .profile-bio { min-width: 0; }
 .profile-bio p { margin-bottom: 0.85em; font-size: 1rem; line-height: 1.7; }
 .profile-bio p > strong { font-size: 1.125rem; color: #fff; }
@@ -82,18 +82,13 @@
 .tech-theme .publication-list > li:target { background: #edf4ff; outline-color: #edf4ff; }
 .tech-theme .publication-nav a { background: #f6f9fe; transition: border-color 180ms, box-shadow 180ms; }
 .tech-theme .publication-nav a:hover { border-color: #91b5eb; box-shadow: 0 0 14px #82ade52b; }
-.area-chair-list strong { color: var(--tech-ink); }
 .team-section { margin: 2.5rem 0; padding-top: 22px; border-top: 1px solid #dce6f3; }
 .tech-theme .team-section h2 { margin-top: 6px; padding-bottom: 12px; color: var(--tech-ink); border-color: #dce6f3; }
-.team-intro { max-width: 48em; line-height: 1.85; }
 .team-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; margin-top: 24px; }
 .team-photo { margin: 0; min-width: 0; border: 1px solid #d9e4f2; border-radius: 9px; overflow: hidden; background: #f6f9ff; }
 .team-photo-featured { grid-column: 1 / -1; }
 .team-photo > a { position: relative; display: block; border: 0; cursor: zoom-in; }
 .team-photo img { display: block; width: 100%; height: auto; }
-.team-photo figcaption { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
-.team-photo figcaption strong { color: var(--tech-ink); font-size: 1rem; }
-.team-photo figcaption span { color: #566d88; font-size: 0.875rem; }
 .photo-expand { position: absolute; right: 12px; bottom: 12px; padding: 5px 10px; border: 1px solid #ffffff50; border-radius: 4px; background: #12233ee6; color: #fff; font: 0.875rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; transition: background 160ms; }
 .team-photo a:hover .photo-expand, .team-photo a:focus-visible .photo-expand { background: #245a8f; }
 .team-photo a:focus-visible { outline-offset: -4px; }
@@ -103,7 +98,6 @@
 .team-lightbox form { margin: 0; align-self: flex-end; }
 .lightbox-close { padding: 7px 16px; background: #203d65; border: 1px solid #7396bd; border-radius: 4px; color: #fff; cursor: pointer; font: 1rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .team-lightbox > img { display: block; max-width: 100%; max-height: calc(100dvh - 160px); width: auto; height: auto; object-fit: contain; min-height: 0; }
-.team-lightbox > p { margin: 0; font-size: 1rem; }
 html:has(.team-lightbox[open]) { overflow: hidden; }
 .back-to-top { position: fixed; z-index: 10; right: 20px; bottom: 20px; padding: 9px 14px; border: 1px solid #bbcde5; border-radius: 6px; background: #f9fbfff5; box-shadow: 0 3px 14px #16365d10; font: 0.875rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .fx-reveal { opacity: 0; transform: translateY(14px); transition: opacity 550ms ease, transform 550ms ease; transition-delay: var(--reveal-delay, 0ms); }
@@ -131,7 +125,7 @@ html[data-effects="off"] .fx-panel::after, html[data-effects="off"] .news-sectio
 }
 @media (max-width: 620px) {
   .profile-intro { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .profile-portrait img { width: min(100%, 220px); }
+  .profile-portrait img { width: min(100%, 170px); }
   .team-gallery { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .team-lightbox { padding: 10px; }
 }

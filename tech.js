@@ -182,14 +182,12 @@
   const lightbox = document.querySelector('.team-lightbox');
   if (lightbox && typeof lightbox.showModal === 'function') {
     const photo = lightbox.querySelector('img');
-    const caption = lightbox.querySelector('p');
     document.querySelectorAll('[data-team-photo]').forEach((link) => {
       link.addEventListener('click', (event) => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         photo.src = link.href;
         photo.alt = link.querySelector('img').alt;
-        caption.textContent = link.closest('figure').querySelector('figcaption strong').textContent;
         lightbox.showModal();
       });
     });

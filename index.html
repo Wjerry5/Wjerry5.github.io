@@ -7,8 +7,11 @@
 <link rel="stylesheet" href="jemdoc.css?v=20261201-news-simple" type="text/css" />
 <meta name="description" content="Ruijie Wang, Tenure-Track Professor at Beihang University. Research on trustworthy and efficient AI, language models, graphs, and agents." />
 <title>Ruijie Wang (王睿杰) </title>
+<link rel="stylesheet" href="tech.css?v=20261201" />
+<script src="tech.js?v=20261201" defer></script>
 </head>
-<body>
+<body class="tech-theme">
+<div class="reading-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#layout-content">Skip to content</a>
 <table role="presentation" id="tlayout">
 <tr valign="top">
@@ -20,12 +23,17 @@
     <div class="menu-item"><a href="services.html">Services</a></div>
     <div class="menu-item"><a href="awards.html">Honors</a></div>
     <div class="menu-item"><a href="hiring.html">Hiring 招生</a></div>
-  </nav>
+  <button class="effects-toggle" type="button" hidden>Pause effects</button>
+</nav>
 </td>
 
 <td id="layout-content" role="main" tabindex="-1">
+<section class="profile-panel fx-panel" aria-labelledby="profile-name">
+<canvas class="network-canvas" aria-hidden="true"></canvas>
+<div class="profile-content">
+<p class="profile-kicker">Language · Graphs · Agents</p>
 <div id="toptitle">
-<h1>Ruijie Wang (王睿杰) </h1>
+<h1 id="profile-name">Ruijie Wang <span lang="zh-CN">王睿杰</span></h1>
 </div>
 
 <table class="imgtable" role="presentation">
@@ -50,6 +58,9 @@ No. 37 Xueyuan Road, Haidian District, Beijing, P.R. China, 100191
 </td>
 </tr>
 </table>
+
+</div>
+</section>
 
 <h2>About me</h2>
 
@@ -110,7 +121,11 @@ If you are interested in our research, please feel free to reach out to me
 
 <!-- <h2>Research Interests</h2> -->
 
-<h2 id="news">News</h2>
+<section class="news-section fx-panel" aria-labelledby="news">
+<div class="news-header">
+<div><p class="section-kicker">Recent updates</p><h2 id="news">News</h2></div>
+<a class="news-research-link" href="publications.html#year-2027">View research</a>
+</div>
 
 <div class="infoblock news-block">
 <div class="blockcontent">
@@ -185,6 +200,8 @@ If you are interested in our research, please feel free to reach out to me
 </div>
 </div>
 
+</section>
+
 <h2><strong>Experiences</strong></h2>
 
 <ul>
@@ -224,5 +241,6 @@ If you are interested in our research, please feel free to reach out to me
 
 <!-- <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=R4Bk4txcwyiD0g4md6a3LVLSF6g6XAOYF75uSnLPOGQ&cl=ffffff&w=a"></script> -->
 
+<a class="back-to-top" href="#layout-content" hidden>Back to top</a>
 </body>
 </html>

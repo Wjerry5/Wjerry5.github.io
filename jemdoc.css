@@ -1,26 +1,44 @@
-/* Default css file for jemdoc. */
+/* Jemdoc's academic layout, with a light responsive refresh. */
+
+:root {
+	color-scheme: light;
+	--accent: #365f96;
+	--link: #224b8d;
+	--line: #dce3ec;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: 1.5rem; }
 
 table#tlayout {
     border: none;
-    border-collapse: separate;
+    border-collapse: collapse;
     background: white;
+	width: 100%;
+	max-width: 1240px;
+	margin: 24px auto;
+	table-layout: fixed;
 }
 
 body {
 	background: white;
+	color: #252c35;
 	font-family: Georgia, serif;
+	font-size: 1rem;
+	line-height: 1.6;
 	padding-bottom: 8px;
 	margin: 0;
 }
 
 #layout-menu {
-	background: #f6f6f6;
-	border: 1px solid #dddddd;
-	padding-top: 0.5em;
-	padding-left: 8px;
-	padding-right: 8px;
-	font-size: 1.0em;
-	width: auto;
+	background: #f6f8fb;
+	border: none;
+	border-right: 1px solid var(--line);
+	padding: 20px 14px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 0.9375rem;
+	width: 168px;
 	white-space: nowrap;
     text-align: left;
     vertical-align: top;
@@ -32,18 +50,21 @@ body {
 }
 
 #layout-content {
-	padding-top: 0.0em;
-	padding-left: 1.0em;
-	padding-right: 1.0em;
+	padding: 0 36px 24px;
     border: none;
     background: white;
     text-align: left;
     vertical-align: top;
+	overflow-wrap: break-word;
 }
 
 #layout-menu a {
-	line-height: 1.5em;
-	margin-left: 0.5em;
+	display: block;
+	line-height: 1.5;
+	padding: 9px 12px;
+	margin: 3px 0;
+	border-radius: 6px;
+	transition: background-color 150ms ease, color 150ms ease;
 }
 
 tt {
@@ -56,31 +77,39 @@ pre, tt {
 }
 
 a, a > tt {
-	color: #224b8d;
+	color: var(--link);
 	text-decoration: none;
 }
 
 a:hover {
-	border-bottom: 1px gray dotted;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+a:focus-visible, summary:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
 }
 
 #layout-menu a.current:link, #layout-menu a.current:visited {
 	color: #022b6d;
-	border-bottom: 1px gray solid;
+	background: #e7eef8;
+	font-weight: 600;
+	box-shadow: inset 3px 0 var(--accent);
 }
 #layout-menu a:link, #layout-menu a:visited, #layout-menu a:hover {
-	color: #527bbd;
+	color: var(--accent);
 	text-decoration: none;
 }
 #layout-menu a:hover {
 	text-decoration: none;
+	background: #e7eef8;
 }
 
 div.menu-category {
-	border-bottom: 1px solid gray;
-	margin-top: 0.8em;
-	padding-top: 0.2em;
-	padding-bottom: 0.1em;
+	border-bottom: 1px solid var(--line);
+	margin: 0 0 12px;
+	padding: 0 12px 14px;
 	font-weight: bold;
 }
 
@@ -90,9 +119,9 @@ div.menu-item {
 }
 
 div#toptitle {
-	padding-bottom: 0.2em;
+	padding-bottom: 0.65em;
 	margin-bottom: 1.5em;
-	border-bottom: 3px double gray;
+	border-bottom: 2px solid var(--line);
 }
 
 /* Reduce space if we begin the page with a title. */
@@ -117,17 +146,17 @@ strong {
 
 
 h1, h2, h3 {
-	color: #527bbd;
+	color: var(--accent);
 	margin-top: 0.7em;
 	margin-bottom: 0.3em;
 	padding-bottom: 0.2em;
-	line-height: 1.0;
+	line-height: 1.3;
 	padding-top: 0.5em;
-	border-bottom: 1px solid #aaaaaa;
+	border-bottom: 1px solid var(--line);
 }
 
 h1 {
-	font-size: 165%;
+	font-size: 1.9rem;
 }
 
 h2 {
@@ -148,7 +177,7 @@ p {
 	margin-top: 0.0em;
 	margin-bottom: 0.8em;
 	padding: 0;
-	line-height: 1.3;
+	line-height: 1.6;
 }
 
 pre {
@@ -245,12 +274,14 @@ div.blocktitle {
 }
 
 div.blockcontent {
-	border: 1px solid silver;
-	padding: 0.3em 0.5em;
+	border: 1px solid #e4e1d0;
+	border-left: 3px solid #c4af65;
+	border-radius: 5px;
+	padding: 0.85em 1em;
 }
 
 div.infoblock > div.blockcontent {
-	background: #ffffee;
+	background: #fffdf3;
 }
 
 div.blockcontent p + ul, div.blockcontent p + ol {
@@ -364,4 +395,96 @@ img {
 table.imgtable, table.imgtable td {
     border: none;
     text-align: left;
+}
+
+/* Keep the original portrait-and-bio arrangement. */
+table.imgtable { width: 100%; }
+table.imgtable td { padding: 0; vertical-align: middle; }
+table.imgtable td:first-child { width: 184px; padding-right: 24px; }
+table.imgtable img { display: block; width: 160px; height: auto; border-radius: 6px; }
+table.imgtable p { margin-bottom: 0.65em; }
+
+.profile-links, .publication-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 18px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 0.875rem;
+}
+
+.profile-links a { padding: 3px 0; }
+.site-nav { position: sticky; top: 24px; }
+.site-nav .menu-item { padding: 0; text-indent: 0; }
+
+div.infoblock.news-block > div.blockcontent { background: #f8fafc; border-color: var(--line); border-left-color: #6f90bc; }
+.news-block ul { margin: 0; padding-left: 1.25rem; }
+.news-block li { padding: 3px 0; }
+.news-block li::marker { color: #6f90bc; }
+.news-block li p > strong:first-child { color: #40546e; }
+.news-archive { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.news-archive summary { color: var(--link); cursor: pointer; font-size: 0.9375rem; }
+.news-archive[open] summary { margin-bottom: 12px; }
+
+.publication-nav { margin-bottom: 24px; gap: 6px 10px; }
+.publication-nav a { padding: 5px 11px; border: 1px solid var(--line); border-radius: 5px; }
+.publication-nav a:hover { background: #f0f4fa; text-decoration: none; }
+.publication-list { padding-left: 1.3rem; }
+.publication-list > li { padding: 10px 0 14px 4px; }
+.publication-list > li + li { border-top: 1px solid #edf0f4; }
+.publication-list > li > p:first-child { color: #253d5e; font-weight: bold; }
+.publication-list > li > p:last-child { color: #526173; margin: 4px 0 0; }
+.publication-list > li::marker { color: #6f90bc; }
+.publication-list > li:target { background: #f0f5fc; outline: 8px solid #f0f5fc; border-radius: 3px; }
+.publication-status {
+	display: inline-block;
+	margin-left: 5px;
+	padding: 1px 8px;
+	border: 1px solid #c8dcce;
+	border-radius: 4px;
+	color: #2e6741;
+	background: #f2f8f3;
+	font: 0.875rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.pdf-link img { width: 18px; height: 18px; vertical-align: middle; margin-left: 6px; }
+.ccf-a { color: #b42318; font-weight: bold; }
+.pub-year { margin-top: 1.2em; margin-bottom: 0.2em; }
+
+.site-footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); color: #657184; font-size: 0.875rem; }
+.skip-link { position: absolute; top: -100px; left: 16px; padding: 8px 14px; background: white; z-index: 10; }
+.skip-link:focus { top: 8px; }
+
+@media (max-width: 760px) {
+	table#tlayout { display: block; margin: 0; }
+	#tlayout > tbody, #tlayout > tbody > tr { display: block; }
+	#layout-menu, #layout-content { display: block; width: 100%; }
+	#layout-menu { padding: 12px 18px; border-right: 0; border-bottom: 1px solid var(--line); white-space: normal; }
+	.site-nav { position: static; display: flex; flex-wrap: wrap; gap: 2px 4px; }
+	.site-nav .menu-category { width: 100%; border: 0; margin: 0; padding: 0 8px 5px; }
+	#layout-menu a { padding: 8px 10px; margin: 0; }
+	#layout-menu a.current:link, #layout-menu a.current:visited { box-shadow: inset 0 -2px var(--accent); }
+	#layout-content { padding: 22px 22px 30px; }
+	div#toptitle h1, #layout-content div#toptitle h1 { margin-top: 0; }
+	h1 { font-size: 1.65rem; }
+	.profile-links { gap: 6px 16px; }
+}
+
+@media (max-width: 540px) {
+	table.imgtable, table.imgtable tbody, table.imgtable tr, table.imgtable td { display: block; width: 100%; }
+	table.imgtable td:first-child { width: 100%; padding: 0 0 12px; }
+	table.imgtable img { width: 136px; }
+	table.imgtable td:first-child { font-size: 0; }
+	#layout-content { padding-left: 20px; padding-right: 20px; }
+	div.blockcontent { padding: 0.75em 0.85em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#layout-menu a { transition: none; }
+}
+
+@media print {
+	table#tlayout, #tlayout > tbody, #tlayout > tbody > tr, #layout-content { display: block; width: 100%; margin: 0; padding: 0; }
+	#layout-menu, .skip-link, .publication-nav, .news-archive summary { display: none; }
+	.news-archive::details-content { content-visibility: visible; }
+	.news-archive > ul { display: block; }
+	.publication-list > li { break-inside: avoid; }
 }

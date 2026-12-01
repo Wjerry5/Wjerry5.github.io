@@ -8,11 +8,14 @@
   color: #27364a;
 }
 .tech-theme table#tlayout { max-width: 1280px; margin: 30px auto; border-collapse: separate; border-spacing: 0; border: 1px solid #dce5f1; border-radius: 14px; box-shadow: 0 12px 50px #16365d0c; }
-.tech-theme #layout-menu { width: 172px; background: #12233e; border: 0; border-radius: 13px 0 0 13px; padding: 24px 14px; }
-.tech-theme .menu-category { color: #edf5ff; border-color: #ffffff20; padding-bottom: 20px; }
-.tech-theme #layout-menu a { color: #afc4df; border: 1px solid transparent; transition: background 180ms, color 180ms, border-color 180ms; }
-.tech-theme #layout-menu a:hover { color: #fff; background: #ffffff0c; border-color: #71a3d647; }
-.tech-theme #layout-menu a.current { background: #203d65; color: #fff; box-shadow: inset 2px 0 #6ed6ed, 0 0 18px #4a9de410; }
+.tech-theme #layout-menu { width: 172px; background: radial-gradient(ellipse at 0 0, #f5faff 0, transparent 420px), linear-gradient(180deg, #e3eefb, #edf3fa); border: 0; border-right: 1px solid #d5e2f1; border-radius: 13px 0 0 13px; padding: 24px 14px; }
+.tech-theme .site-nav { isolation: isolate; }
+/* Official Beihang emblem: https://www.buaa.edu.cn/xygk/jrbh/bhxh.htm */
+.tech-theme .site-nav::after { content: ""; display: block; width: 140px; height: 140px; max-width: 100%; margin: 34px auto 0; border-radius: 50%; background: url("photos/beihang-emblem.jpg") center / contain no-repeat; opacity: 0.18; mix-blend-mode: multiply; pointer-events: none; }
+.tech-theme .menu-category { color: #244a73; border-color: #c8d9ed; padding-bottom: 20px; }
+.tech-theme #layout-menu a { color: #395979; border: 1px solid transparent; transition: background 180ms, color 180ms, border-color 180ms; }
+.tech-theme #layout-menu a:hover { color: #184b7c; background: #ffffffa6; border-color: #bfd3ea; }
+.tech-theme #layout-menu a.current { background: #ffffffdb; color: #174c81; border-color: #c3d6ed; box-shadow: inset 2px 0 #4a8ac6, 0 3px 12px #315c8b0a; }
 .tech-theme #layout-content { padding: 30px 32px; border-radius: 0 13px 13px 0; }
 .tech-theme #layout-content > h2 { color: var(--tech-ink); margin-top: 1.4rem; border-color: #dce6f3; }
 .tech-theme a { transition: color 160ms; }
@@ -62,8 +65,8 @@
 .bio-tabs button:hover { color: #16365d; background: #e7effb; }
 .bio-panel[lang="zh-CN"] p { line-height: 1.9; }
 .bio-panel:focus-visible { outline: 2px solid #447ddd; outline-offset: 4px; }
-.effects-toggle { width: 100%; margin-top: 28px; padding: 9px 10px; border: 1px solid #4b698e; border-radius: 5px; color: #b8cde7; background: transparent; font: 0.875rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; cursor: pointer; }
-.effects-toggle:hover { color: #fff; border-color: #8ab8df; background: #ffffff09; }
+.effects-toggle { width: 100%; margin-top: 28px; padding: 9px 10px; border: 1px solid #afc8e2; border-radius: 5px; color: #3a5d80; background: #ffffff66; font: 0.875rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; cursor: pointer; }
+.effects-toggle:hover { color: #184b7c; border-color: #7da5cc; background: #ffffffb3; }
 .effects-toggle[hidden], .back-to-top[hidden] { display: none; }
 
 .news-section { position: relative; isolation: isolate; margin: 2rem 0; padding: 24px 24px 8px; border: 1px solid #b9cdea; border-radius: 9px; background: #f6f9ff; box-shadow: 0 7px 25px #305ca60a; }
@@ -128,6 +131,8 @@ html[data-effects="off"] .fx-panel::after, html[data-effects="off"] .news-sectio
 @media (max-width: 760px) {
   .tech-theme table#tlayout { margin: 0; border: 0; border-radius: 0; }
   .tech-theme #layout-menu { width: 100%; padding: 14px 18px; border-radius: 0; }
+  .tech-theme .site-nav { position: relative; top: 0; }
+  .tech-theme .site-nav::after { position: absolute; z-index: -1; right: 6px; top: -4px; width: 112px; height: 112px; margin: 0; opacity: 0.1; }
   .tech-theme .menu-category { padding-bottom: 5px; }
   .tech-theme #layout-menu a { padding: 7px 9px; }
   .tech-theme #layout-content { border-radius: 0; padding: 22px; }

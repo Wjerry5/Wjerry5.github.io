@@ -1,0 +1,4 @@
+Beihang University emblem, downloaded unchanged on 2026-12-02.
+Official source page: https://www.buaa.edu.cn/xygk/jrbh/bhxh.htm
+Original image: https://www.buaa.edu.cn/__local/B/53/A0/57D27904249F54AA06F37303250_0A1A9446_D3C7.jpg
+Displayed as a decorative sidebar watermark using CSS opacity and multiply blending.

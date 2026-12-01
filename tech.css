@@ -96,7 +96,7 @@
 .tech-theme .publication-list > li:target { background: #edf4ff; outline-color: #edf4ff; }
 .tech-theme .publication-nav a { background: #f6f9fe; transition: border-color 180ms, box-shadow 180ms; }
 .tech-theme .publication-nav a:hover { border-color: #91b5eb; box-shadow: 0 0 14px #82ade52b; }
-.team-section { margin: 2.5rem 0; padding-top: 22px; border-top: 1px solid #dce6f3; }
+.team-section { margin: 1.4rem 0; }
 .tech-theme .team-section h2 { margin-top: 6px; padding-bottom: 12px; color: var(--tech-ink); border-color: #dce6f3; }
 .team-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; margin-top: 24px; }
 .team-photo { margin: 0; min-width: 0; border: 1px solid #d9e4f2; border-radius: 9px; overflow: hidden; background: #f6f9ff; }

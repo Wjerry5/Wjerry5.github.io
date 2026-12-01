@@ -209,6 +209,55 @@
   }, { passive: true });
   window.addEventListener('resize', updateScroll, { passive: true });
   document.querySelectorAll('details').forEach((element) => element.addEventListener('toggle', updateScroll));
+
+  const about = document.querySelector('.about-section');
+  if (about) {
+    const tabs = [...about.querySelectorAll('[data-bio-language]')];
+    const shortcut = document.querySelector('.bio-shortcut');
+    const title = about.querySelector('#about-title');
+    function selectBiography(language, focusTab = false) {
+      about.dataset.language = language;
+      title.textContent = language === 'zh' ? '中文简介' : 'About me';
+      title.lang = language === 'zh' ? 'zh-CN' : 'en';
+      tabs.forEach((tab) => {
+        const selected = tab.dataset.bioLanguage === language;
+        const content = document.getElementById(tab.getAttribute('aria-controls'));
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        content.hidden = !selected;
+        content.setAttribute('role', 'tabpanel');
+        content.setAttribute('aria-labelledby', tab.id);
+        content.tabIndex = 0;
+        if (selected && focusTab) tab.focus({ preventScroll: true });
+      });
+      if (shortcut) {
+        shortcut.textContent = language === 'zh' ? 'English bio' : '中文简介';
+        shortcut.lang = language === 'zh' ? 'en' : 'zh-CN';
+        shortcut.href = language === 'zh' ? '#about-en' : '#about-zh';
+      }
+      updateScroll();
+    }
+    about.querySelector('.bio-tabs').hidden = false;
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectBiography(tab.dataset.bioLanguage));
+      tab.addEventListener('keydown', (event) => {
+        const destination = { ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+        if (destination === undefined) return;
+        event.preventDefault();
+        selectBiography(tabs[destination].dataset.bioLanguage, true);
+      });
+    });
+    shortcut?.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectBiography(about.dataset.language === 'zh' ? 'en' : 'zh', true);
+      about.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#about-zh' || location.hash === '#about-en') selectBiography(location.hash === '#about-zh' ? 'zh' : 'en');
+    });
+    selectBiography(location.hash === '#about-zh' ? 'zh' : 'en');
+  }
   updateScroll();
   applyEffects();
 })();
